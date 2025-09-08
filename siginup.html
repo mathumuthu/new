@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Sign Up - StacklyShopX</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+    }
+
+    .container {
+      width: 800px;
+      height: 500px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .form-container {
+      position: relative;
+      width: 50%;
+      padding: 50px;
+      transition: all 0.6s ease-in-out;
+    }
+
+    .sign-in-container {
+      left: 0;
+      z-index: 2;
+    }
+
+    .sign-up-container {
+      left: 0;
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .container.active .sign-up-container {
+      opacity: 1;
+      z-index: 5;
+      animation: show 0.6s;
+    }
+
+    @keyframes show {
+      0% { opacity: 0; transform: scale(0.95);}
+      100% { opacity: 1; transform: scale(1);}
+    }
+
+    form {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      background: #f1f1f1;
+      border: none;
+      padding: 12px 15px;
+      margin: 8px 0;
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 40px;
+      border-radius: 20px;
+      background: #2575fc;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #6a11cb;
+    }
+
+    .overlay-container {
+      width: 50%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .overlay-panel {
+      text-align: center;
+    }
+
+    .overlay-panel h2 {
+      margin-bottom: 15px;
+    }
+
+    .overlay-panel p {
+      margin-bottom: 20px;
+    }
+
+    .overlay-panel button {
+      background: #fff;
+      color: #2575fc;
+      font-weight: bold;
+    }
+
+    .container.active .overlay-container {
+      transform: translateX(-100%);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        height: auto;
+        width: 90%;
+      }
+      .form-container, .overlay-container {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="container">
+    <!-- Sign In Form -->
+    <div class="form-container sign-in-container">
+      <form action="#">
+        <h1>Sign In</h1>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button>Sign In</button>
+      </form>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div class="form-container sign-up-container">
+      <form action="#">
+        <h1>Create Account</h1>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button>Sign Up</button>
+      </form>
+    </div>
+
+    <!-- Overlay Section -->
+    <div class="overlay-container">
+      <div class="overlay-panel" id="overlay">
+        <h2>Welcome to StacklyShopX!</h2>
+        <p>Click below to switch between Sign In and Sign Up</p>
+        <button id="toggleBtn">Switch</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      container.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
